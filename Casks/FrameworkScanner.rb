@@ -1,6 +1,6 @@
 cask "frameworkscanner" do
-  version "1.1.4"
-  sha256 "e9a97b5452a1775286be61227f57548758b687a6e8165d32b8fb871f21d99dbd"
+  version "1.1.5"
+  sha256 "bf749a03a7cf983de758835a303dcf6bb653056576894232616bcb5d2d731142"
 
   url "https://github.com/Geoion/FrameworkScanner/releases/download/v#{version}/FrameworkScanner-#{version}.dmg"
   name "FrameworkScanner"

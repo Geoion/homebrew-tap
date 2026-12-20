@@ -3,13 +3,15 @@ class Clis < Formula
 
   desc "Local terminal coding agent for Ollama, Strata, and Unsloth"
   homepage "https://github.com/Geoion/clis"
-  url "https://github.com/Geoion/clis/archive/04ce4d7143f01bcffa0a44ac0c3987e29c7b0a8f.tar.gz"
-  version "0.2.3"
-  sha256 "3615d0b4ac3e53c0ec88b4bc949d5db63e50309ea72112bd23379fb0c72ecb25"
+  url "https://github.com/Geoion/clis/archive/34caddf143ece95d7d29575a29bb38169dfea853.tar.gz"
+  version "0.2.4"
+  sha256 "fc8b7ac3143f7c4b8c9af30607412e287b0cbbb84a58bef633de36cbf4f0ce50"
   license "Apache-2.0"
 
   # Binary wheels below are macOS CPython 3.12. Bump url, sha256, and version
-  # together when main moves, or an installed 0.2.3 will not upgrade.
+  # together when main moves, or an installed 0.2.4 will not upgrade.
+  depends_on "maturin" => :build
+  depends_on "rust" => :build
   depends_on "uv" => :build
   depends_on "libyaml"
   depends_on :macos
@@ -150,9 +152,23 @@ class Clis < Formula
 
     system "uv", "build", "--wheel", "--out-dir", "dist"
     venv.pip_install_and_link Dir["dist/clis-*.whl"].first, build_isolation: false
+
+    python = libexec/"bin/python"
+    ENV["PYO3_PYTHON"] = python.to_s
+    system "maturin", "build", "--release",
+           "--manifest-path", "native/Cargo.toml",
+           "--interpreter", python.to_s,
+           "--out", "dist-native"
+    native_wheel = Dir["dist-native/clis_native-*.whl"].first
+    odie "clis_native wheel was not built" if native_wheel.nil?
+    venv.pip_install native_wheel
   end
 
   test do
-    assert_match "CLIS version 0.2.3", shell_output("#{bin}/clis version")
+    assert_match "CLIS version 0.2.4", shell_output("#{bin}/clis version")
+    system libexec/"bin/python", "-c", "import clis_native"
+    doctor = shell_output("#{bin}/clis doctor")
+    assert_match "Native module", doctor
+    assert_match "loaded", doctor
   end
 end

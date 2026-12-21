@@ -165,7 +165,7 @@ class Clis < Formula
   end
 
   test do
-    assert_match "CLIS version 0.2.9", shell_output("#{bin}/clis version")
+    assert_match "CLIS version 0.2.10", shell_output("#{bin}/clis version")
     system libexec/"bin/python", "-c", "import clis_native"
     doctor = shell_output("#{bin}/clis doctor")
     assert_match "Native module", doctor

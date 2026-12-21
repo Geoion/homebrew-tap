@@ -3,14 +3,13 @@ class Clis < Formula
 
   desc "Local terminal coding agent for Ollama, Strata, Unsloth, and llama.cpp"
   homepage "https://github.com/Geoion/clis"
-  url "https://github.com/Geoion/clis/archive/5ffd40096bac94f5da13c8049d13932609ad54ee.tar.gz"
-  version "0.2.9"
-  revision 1
-  sha256 "c74e509a9a94d61981bb25ed9faa133d71f191368941bccb38ae4fc50cae684a"
+  url "https://github.com/Geoion/clis/archive/cb89d67788979aedba7e907c4a15ea63dcf9c12b.tar.gz"
+  version "0.2.10"
+  sha256 "2ea90070b0e5ecb11d39ca38bc6e86a16d2246c9f0bace7cc63e92fa7236b387"
   license "Apache-2.0"
 
   # Binary wheels below are macOS CPython 3.12. Bump url, sha256, and version
-  # together when main moves, or an installed 0.2.9 will not upgrade.
+  # together when main moves, or an installed 0.2.10 will not upgrade.
   depends_on "maturin" => :build
   depends_on "rust" => :build
   depends_on "uv" => :build

@@ -3,13 +3,13 @@ class Clis < Formula
 
   desc "Local terminal coding agent for Ollama, Strata, Unsloth, and llama.cpp"
   homepage "https://github.com/Geoion/clis"
-  url "https://github.com/Geoion/clis/archive/e1bde1a3525520d993b74b0b7ad4a38161d0aed6.tar.gz"
-  version "0.2.7"
-  sha256 "35bd40e5ddbc4dd55016fcb421f544e4e4cc6a3859729e17cb62ce7cd5d7b2ac"
+  url "https://github.com/Geoion/clis/archive/36e67437869706516698236af09cbfbd3fc1df72.tar.gz"
+  version "0.2.8"
+  sha256 "ca81d2f2eadc40a88d32ba4905289dfdc0af1c79ffea4e436ffc0e562e32ac93"
   license "Apache-2.0"
 
   # Binary wheels below are macOS CPython 3.12. Bump url, sha256, and version
-  # together when main moves, or an installed 0.2.7 will not upgrade.
+  # together when main moves, or an installed 0.2.8 will not upgrade.
   depends_on "maturin" => :build
   depends_on "rust" => :build
   depends_on "uv" => :build
@@ -165,7 +165,7 @@ class Clis < Formula
   end
 
   test do
-    assert_match "CLIS version 0.2.7", shell_output("#{bin}/clis version")
+    assert_match "CLIS version 0.2.8", shell_output("#{bin}/clis version")
     system libexec/"bin/python", "-c", "import clis_native"
     doctor = shell_output("#{bin}/clis doctor")
     assert_match "Native module", doctor

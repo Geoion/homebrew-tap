@@ -3,9 +3,10 @@ class Clis < Formula
 
   desc "Local terminal coding agent for Ollama, Strata, Unsloth, and llama.cpp"
   homepage "https://github.com/Geoion/clis"
-  url "https://github.com/Geoion/clis/archive/5b4d40d759f941b27e6c0a766168cf0ec8128cd0.tar.gz"
+  url "https://github.com/Geoion/clis/archive/5ffd40096bac94f5da13c8049d13932609ad54ee.tar.gz"
   version "0.2.9"
-  sha256 "6efcea1abc933929032a01213a425dd6ce0c75eddb404843eb16bb089deed418"
+  revision 1
+  sha256 "c74e509a9a94d61981bb25ed9faa133d71f191368941bccb38ae4fc50cae684a"
   license "Apache-2.0"
 
   # Binary wheels below are macOS CPython 3.12. Bump url, sha256, and version

@@ -1,6 +1,6 @@
 cask "gestalt" do
-  version "0.2.1"
-  sha256 "db1a55fc256652b548eebe248985c3c072160762f18de4925a8b134bd5b06365"
+  version "0.2.2"
+  sha256 "471b7e7ef4fdbf14b3d853438a460a80617f7a65d28b0524108bb3115f3526ea"
 
   url "https://gestalt.404cloud.win/Gestalt-#{version}.dmg"
   name "Gestalt"
